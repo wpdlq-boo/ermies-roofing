@@ -47,7 +47,7 @@ export default async function HomePage() {
               Residential roofing in {site.city}, {site.region}
             </span>
             <h1 className="text-headline-display text-surface">
-              Quality Roofing &amp; Renovations for Winnipeg Homes
+              Ermie's Roofing &amp; Renovations for Winnipeg Homes
             </h1>
             <p className="max-w-2xl text-body-lg text-primary-fixed-dim">
               Roof repairs, roof replacements, new roof installations, gutters, chimney removal, and
