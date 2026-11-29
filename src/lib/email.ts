@@ -82,10 +82,10 @@ export async function sendQuoteRequest(
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
     from: `${site.shortName} Website <${headerSafe(from)}>`,
-    to: [to],
-    replyTo: headerSafe(quote.email), // CI-04
-    subject: headerSafe(`New Quote Request – ${serviceLabel} – ${quote.fullName}`), // CI-06
-    html, // CI-05
+    to,                                  // string[] is fine here
+    replyTo: headerSafe(quote.email),    // must stay a single string
+    subject: headerSafe(`New Quote Request – ${serviceLabel} – ${quote.fullName}`),
+    html,
     text,
     attachments: photos.map((p) => ({ filename: p.filename, content: p.content })),
   });
