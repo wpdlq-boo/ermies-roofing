@@ -30,10 +30,9 @@ export async function sendQuoteRequest(
   submittedAt: Date,
 ): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
-  const toRaw = process.env.QUOTE_ADMIN_EMAIL;
-  const to = toRaw?.split(",").map((e) => e.trim()).filter(Boolean) ?? [];
+  const to = process.env.QUOTE_ADMIN_EMAIL;
   const from = process.env.QUOTE_FROM_EMAIL;
-  if (!apiKey || to.length === 0 || !from) {
+  if (!apiKey || !to || !from) {
     console.error("Quote email is not configured: set RESEND_API_KEY, QUOTE_ADMIN_EMAIL and QUOTE_FROM_EMAIL.");
     return false;
   }
@@ -82,10 +81,10 @@ export async function sendQuoteRequest(
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
     from: `${site.shortName} Website <${headerSafe(from)}>`,
-    to,                                  // string[] is fine here
-    replyTo: headerSafe(quote.email),    // must stay a single string
-    subject: headerSafe(`New Quote Request – ${serviceLabel} – ${quote.fullName}`),
-    html,
+    to: [to],
+    replyTo: headerSafe(quote.email), // CI-04
+    subject: headerSafe(`New Quote Request – ${serviceLabel} – ${quote.fullName}`), // CI-06
+    html, // CI-05
     text,
     attachments: photos.map((p) => ({ filename: p.filename, content: p.content })),
   });
