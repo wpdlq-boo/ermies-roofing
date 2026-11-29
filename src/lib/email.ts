@@ -30,9 +30,10 @@ export async function sendQuoteRequest(
   submittedAt: Date,
 ): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.QUOTE_ADMIN_EMAIL;
+  const toRaw = process.env.QUOTE_ADMIN_EMAIL;
+  const to = toRaw?.split(",").map((e) => e.trim()).filter(Boolean) ?? [];
   const from = process.env.QUOTE_FROM_EMAIL;
-  if (!apiKey || !to || !from) {
+  if (!apiKey || to.length === 0 || !from) {
     console.error("Quote email is not configured: set RESEND_API_KEY, QUOTE_ADMIN_EMAIL and QUOTE_FROM_EMAIL.");
     return false;
   }
